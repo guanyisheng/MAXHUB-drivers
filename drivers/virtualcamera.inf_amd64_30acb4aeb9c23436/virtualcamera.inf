@@ -1,0 +1,199 @@
+﻿;
+;
+;
+
+[Version]
+signature="$CHICAGO$"
+Class=Image
+ClassGUID={6bdd1fc6-810f-11d0-bec7-08002be2092f}
+Provider=%ProviderName%
+CatalogFile.NtAMD64	=VirtualCamera_amd64.cat
+CatalogFile.Ntarm64	=VirtualCamera_arm64.cat
+CatalogFile.Ntx86	=VirtualCamera_x86.cat
+DriverVer = 04/26/2023,10.42.53.596
+
+;----------------------------------------------
+; Files
+;----------------------------------------------
+
+
+[SourceDisksNames]
+1=%VIRTUALCAMERA.Disk1%,disk1
+
+[SourceDisksFiles.x86]
+VirtualCamera_x86.sys=1
+
+[SourceDisksFiles.arm64]
+VirtualCamera_arm64.sys=1
+
+[SourceDisksFiles.amd64]
+VirtualCamera_amd64.sys=1
+
+
+[DestinationDirs]
+VirtualCamera.NTx86.CopyDrivers=10,system32\drivers
+VirtualCamera.NTarm64.CopyDrivers=10,system32\drivers
+VirtualCamera.NTamd64.CopyDrivers=10,system32\drivers
+
+[VirtualCamera.NTx86.CopyDrivers]
+VirtualCamera_x86.sys
+
+[VirtualCamera.NTarm64.CopyDrivers]
+VirtualCamera_arm64.sys
+
+[VirtualCamera.NTamd64.CopyDrivers]
+VirtualCamera_amd64.sys
+
+;----------------------------------------------
+; Manu
+;----------------------------------------------
+
+[Manufacturer]
+%MsftMfg%=Standard,NTx86,NTamd64,NTarm64
+
+[Standard.NTamd64]
+%VIRTUALCAMERA.DeviceDesc%=VirtualCamera.Device,root\VIRTUALCAMERA
+
+[Standard.NTx86]
+%VIRTUALCAMERA.DeviceDesc%=VirtualCamera.Device,root\VIRTUALCAMERA
+
+[Standard.NTarm64]
+%VIRTUALCAMERA.DeviceDesc%=VirtualCamera.Device,root\VIRTUALCAMERA
+
+
+;----------------------------------------------
+; install common
+;----------------------------------------------
+
+;[VirtualCamera.Device.NT]
+;Include=    ks.inf,kscaptur.inf
+;Needs=      Stream.Registration,KS.Registration,KSCAPTUR.Registration.NT
+;AddReg=     VirtualCamera.AddReg
+;CopyFiles=  VirtualCamera.NTx86.CopyDrivers
+
+
+;----------------------------------------------
+; install for diffrence platform
+;----------------------------------------------
+
+;------------------- x86 --------------------------
+[VirtualCamera.Device.NTx86]
+Include=    ks.inf,kscaptur.inf
+Needs=      Stream.Registration,KS.Registration,KSCAPTUR.Registration.NT
+AddReg=     VirtualCamera.AddReg.x86
+CopyFiles=  VirtualCamera.NTx86.CopyDrivers
+
+[VirtualCamera.AddReg.x86]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,VirtualCamera_x86.sys
+;HKR,,PageOutWhenUnopened,3,01					;设置这里PageOutWhenUnopened为1，那么接受到SRB_PAGING_OUT_DRIVER就要注意了
+HKR,,DontSuspendIfStreamsAreRunning,3,01
+
+[VirtualCamera.Device.NTx86.Services]
+AddService = VIRTUALCAMERA,0x00000002,VirtualCamera.ServiceInstall.x86
+
+[VirtualCamera.ServiceInstall.x86]
+DisplayName   = %VIRTUALCAMERA.DeviceDesc%
+ServiceType   = %SERVICE_FS_DRIVER%
+StartType     = %SERVICE_AUTO_START%
+ErrorControl  = %SERVICE_ERROR_NORMAL%
+ServiceBinary = %12%\VirtualCamera_x86.sys
+
+;------------------- arm64 --------------------------
+[VirtualCamera.Device.NTarm64]
+Include=    ks.inf,kscaptur.inf
+Needs=      Stream.Registration,KS.Registration,KSCAPTUR.Registration.NT
+AddReg=     VirtualCamera.AddReg.arm64
+CopyFiles=  VirtualCamera.NTarm64.CopyDrivers
+
+[VirtualCamera.AddReg.arm64]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,VirtualCamera_arm64.sys
+;HKR,,PageOutWhenUnopened,3,01					;设置这里PageOutWhenUnopened为1，那么接受到SRB_PAGING_OUT_DRIVER就要注意了
+HKR,,DontSuspendIfStreamsAreRunning,3,01
+
+[VirtualCamera.Device.NTarm64.Services]
+AddService = VIRTUALCAMERA,0x00000002,VirtualCamera.ServiceInstall.arm64
+
+[VirtualCamera.ServiceInstall.arm64]
+DisplayName   = %VIRTUALCAMERA.DeviceDesc%
+ServiceType   = %SERVICE_FS_DRIVER%
+StartType     = %SERVICE_AUTO_START%
+ErrorControl  = %SERVICE_ERROR_NORMAL%
+ServiceBinary = %12%\VirtualCamera_arm64.sys
+
+
+;------------------- amd64 --------------------------
+[VirtualCamera.Device.NTamd64]
+Include=    ks.inf,kscaptur.inf
+Needs=      Stream.Registration,KS.Registration,KSCAPTUR.Registration.NT
+AddReg=     VirtualCamera.AddReg.amd64
+CopyFiles=  VirtualCamera.NTamd64.CopyDrivers
+
+[VirtualCamera.AddReg.amd64]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,VirtualCamera_amd64.sys
+;HKR,,PageOutWhenUnopened,3,01				;设置这里PageOutWhenUnopened为1，那么接受到SRB_PAGING_OUT_DRIVER就要注意了
+HKR,,DontSuspendIfStreamsAreRunning,3,01
+
+[VirtualCamera.Device.NTamd64.Services]
+AddService = VIRTUALCAMERA,0x00000002,VirtualCamera.ServiceInstall.amd64
+
+[VirtualCamera.ServiceInstall.amd64]
+DisplayName   = %VIRTUALCAMERA.DeviceDesc%
+ServiceType   = %SERVICE_FS_DRIVER%
+StartType     = %SERVICE_AUTO_START%
+ErrorControl  = %SERVICE_ERROR_NORMAL%
+ServiceBinary = %12%\VirtualCamera_amd64.sys
+
+
+;----------------------------------------------
+; capture point common
+;----------------------------------------------
+
+
+[VirtualCamera.Device.NTx86.Interfaces]
+AddInterface={65e8773d-8f56-11d0-a3b9-00a0c9223196},"GLOBAL",VideoCapture,
+AddInterface={6994AD05-93EF-11D0-A3CC-00A0C9223196},"GLOBAL",VideoCapture,
+
+[VirtualCamera.Device.NTamd64.Interfaces]
+AddInterface={65e8773d-8f56-11d0-a3b9-00a0c9223196},"GLOBAL",VideoCapture,
+AddInterface={6994AD05-93EF-11D0-A3CC-00A0C9223196},"GLOBAL",VideoCapture,
+
+[VirtualCamera.Device.NTarm64.Interfaces]
+AddInterface={65e8773d-8f56-11d0-a3b9-00a0c9223196},"GLOBAL",VideoCapture,
+AddInterface={6994AD05-93EF-11D0-A3CC-00A0C9223196},"GLOBAL",VideoCapture,
+
+[VideoCapture]
+AddReg=VideoCapture.AddReg
+
+[VideoCapture.AddReg]
+HKR,,CLSID,,{17CCA71B-ECD7-11D0-B908-00A0C9223196}
+HKR,,FriendlyName,,%VIRTUALCAMERA.Capture%
+
+
+;---------------------------------------------------------------
+;                S t r i n g s
+;---------------------------------------------------------------
+
+[Strings]
+
+;----------------
+; Non-Localizable
+;----------------
+
+SERVICE_FS_DRIVER=2
+SERVICE_AUTO_START=2
+SERVICE_ERROR_NORMAL=1
+
+;----------------
+; Localizable
+;----------------
+
+ProviderName	=       "CVTE"
+MsftMfg			=       "CVTE"
+
+VIRTUALCAMERA.Disk1=      "Install Disk"
+VIRTUALCAMERA.DeviceDesc= "Sharing-Media"
+VIRTUALCAMERA.Capture=    "Sharing-Media"
+

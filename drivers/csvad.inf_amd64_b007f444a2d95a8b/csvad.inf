@@ -1,0 +1,161 @@
+[Version]
+Signature="$CHICAGO$"
+Class=MEDIA
+Provider=%MSFT%
+ClassGUID={4d36e96c-e325-11ce-bfc1-08002be10318}
+CatalogFile.NTx86	=csvad_x86.cat
+CatalogFile.NTamd64	=csvad_amd64.cat
+DriverVer = 12/28/2023,9.48.53.801
+
+;======================================================
+; files
+;======================================================
+
+[SourceDisksNames]
+222="Sharing-Media","",222
+
+[SourceDisksFiles.x86]
+csvad_x86.sys=222
+
+[SourceDisksFiles.amd64]
+csvad_amd64.sys=222
+
+
+[DestinationDirs]
+EXCEED_VAC.NTx86.CopyList=10,system32\drivers
+EXCEED_VAC.NTamd64.CopyList=10,system32\drivers
+
+;======================================================
+; files
+;======================================================
+
+
+[EXCEED_VAC.NTx86.CopyList]
+csvad_x86.sys
+
+[EXCEED_VAC.NTamd64.CopyList]
+csvad_amd64.sys
+
+
+;======================================================
+; Manu
+;======================================================
+
+
+[Manufacturer]
+%MfgName%=EXCEED, NTx86, NTamd64
+
+
+[EXCEED.NTx86]
+%VAC.DeviceDesc%=EXCEED_VAC, %HWID%
+
+[EXCEED.NTamd64]
+%VAC.DeviceDesc%=EXCEED_VAC, %HWID%
+
+
+
+;======================================================
+; EXCEED_VAC
+;======================================================
+
+;[EXCEED_VAC]
+;AlsoInstall=ks.registration(ks.inf),wdmaudio.registration(wdmaudio.inf)
+;;CopyFiles=EXCEED_VAC.CopyList
+;AddReg=EXCEED_VAC.AddReg
+
+[EXCEED_VAC.NTx86]
+Include=ks.inf,wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration
+AlsoInstall=ks.registration(ks.inf),wdmaudio.registration(wdmaudio.inf)
+CopyFiles=EXCEED_VAC.NTx86.CopyList
+AddReg=EXCEED_VAC.AddReg,EXCEED_VAC.NTx86.AddReg
+
+
+[EXCEED_VAC.NTamd64]
+Include=ks.inf,wdmaudio.inf
+Needs=KS.Registration, WDMAUDIO.Registration
+AlsoInstall=ks.registration(ks.inf),wdmaudio.registration(wdmaudio.inf)
+CopyFiles=EXCEED_VAC.NTamd64.CopyList
+AddReg=EXCEED_VAC.AddReg,EXCEED_VAC.NTamd64.AddReg
+
+
+;======================================================
+; COMMON
+;======================================================
+
+
+[EXCEED_VAC.AddReg]
+HKR,,AssociatedFilters,,"wdmaud,swmidi,redbook"
+
+HKR,Drivers,SubClasses,,"wave,midi,mixer"
+
+HKR,Drivers\wave\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\midi\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\mixer\wdmaud.drv,Driver,,wdmaud.drv
+
+HKR,Drivers\wave\wdmaud.drv,Description,,%VAC.DeviceDesc%
+HKR,Drivers\midi\wdmaud.drv,Description,,%VAC.MIDI%
+HKR,Drivers\mixer\wdmaud.drv,Description,,%VAC.DeviceDesc%
+
+HKLM,%VAC.MediaCategories%\%csvad.NameGuid%,Name,,%csvad.Name%
+
+
+;======================================================
+; diff 
+;======================================================
+[EXCEED_VAC.NTx86.AddReg]
+HKR,,Driver,,csvad_x86.sys
+
+[EXCEED_VAC.NTamd64.AddReg]
+HKR,,Driver,,csvad_amd64.sys
+
+
+;======================================================
+; SERVICE
+;======================================================
+[EXCEED_VAC.NTx86.Services]
+AddService=EXCEED_VAC,0x00000002,EXCEED_VAC_Service_Inst_x86
+
+[EXCEED_VAC_Service_Inst_x86]
+DisplayName=%VAC.SvcDesc%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%10%\system32\drivers\csvad_x86.sys
+
+
+[EXCEED_VAC.NTamd64.Services]
+AddService=EXCEED_VAC,0x00000002,EXCEED_VAC_Service_Inst_amd64
+
+[EXCEED_VAC_Service_Inst_amd64]
+DisplayName=%VAC.SvcDesc%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%10%\system32\drivers\csvad_amd64.sys
+
+;======================================================
+; COMMON
+;======================================================
+[Strings]
+MSFT		="CVTE"
+MfgName		="EXCEED"
+
+VAC.DeviceDesc		=	"Sharing-Media"
+VAC.MIDI			=	"Midi Device"
+VAC.SvcDesc			=	"Sharing Media for Audio-video processing"
+VAC.MediaCategories	=	"SYSTEM\CurrentControlSet\Control\MediaCategories"
+
+
+Proxy.CLSID			=	"{17CCA71B-ECD7-11D0-B908-00A0C9223196}"
+KSCATEGORY_AUDIO	=	"{6994AD04-93EF-11D0-A3CC-00A0C9223196}"
+KSCATEGORY_RENDER	=	"{65E8773E-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_CAPTURE	=	"{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+
+csvad.Name		=	"Sharing-Media"
+csvad.NameGuid	=	"{946A7B1A-EBBC-422a-A81F-F07C8D40D3B4}"
+
+HWID = root\csvad
+
+
+

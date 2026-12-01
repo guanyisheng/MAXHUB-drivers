@@ -1,0 +1,69 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider=%ManufacturerName%
+CatalogFile=OrayVGC.cat
+DriverVer = 12/29/2022,1.0.0.0
+PnpLockdown=1
+
+[DestinationDirs]
+DefaultDestDir = 12
+OrayVGC_Device_CoInstaller_CopyFiles = 11
+
+[SourceDisksNames]
+1 = %DiskName%,,,
+
+[SourceDisksFiles]
+OrayVGC.sys = 1,,
+;
+
+[Manufacturer]
+%ManufacturerName%=Standard,NTamd64,NTx86,NTARM64
+
+[Standard.NTamd64]
+%OrayVGC.DeviceDesc%=OrayVGC_Device, Oray\OrayVGC
+
+[Standard.NTx86]
+%OrayVGC.DeviceDesc%=OrayVGC_Device, Oray\OrayVGC
+
+[Standard.NTARM64]
+%OrayVGC.DeviceDesc%=OrayVGC_Device,Oray\OrayVGC
+
+[OrayVGC_Device.NT]
+CopyFiles=Drivers_Dir
+
+[Drivers_Dir]
+OrayVGC.sys
+
+[OrayVGC_Device.NT.Services]
+AddService = OrayVGC,%SPSVCINST_ASSOCSERVICE%, OrayVGC_Service_Inst
+
+[OrayVGC_Service_Inst]
+DisplayName    = %OrayVGC.SVCDESC%
+ServiceType    = 1               
+StartType      = 1               
+ErrorControl   = 1              
+ServiceBinary  = %12%\OrayVGC.sys
+
+[OrayVGC_Device.NT.CoInstallers]
+AddReg=OrayVGC_Device_CoInstaller_AddReg
+CopyFiles=OrayVGC_Device_CoInstaller_CopyFiles
+
+[OrayVGC_Device_CoInstaller_AddReg]
+;
+
+[OrayVGC_Device_CoInstaller_CopyFiles]
+;
+
+[OrayVGC_Device.NT.Wdf]
+KmdfService =  OrayVGC, OrayVGC_wdfsect
+[OrayVGC_wdfsect]
+KmdfLibraryVersion = 1.15
+
+[Strings]
+SPSVCINST_ASSOCSERVICE= 0x00000002
+ManufacturerName="Oray Technologies, Inc."
+DiskName = "Oray VGC Installation Disk"
+OrayVGC.DeviceDesc = "Oray Virtual Game Controller"
+OrayVGC.SVCDESC = "Oray Virtual Game Controller Service"

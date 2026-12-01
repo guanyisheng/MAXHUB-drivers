@@ -1,0 +1,20 @@
+<instrumentationManifest xsi:schemaLocation="http://schemas.microsoft.com/win/2004/08/events eventman.xsd" xmlns:win="http://manifests.microsoft.com/win/2004/08/windows/events" xmlns="http://schemas.microsoft.com/win/2004/08/events" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <instrumentation>
+        <events>
+            <provider name="NV CUDA" guid="{675d0d6b-2a12-4703-85d1-d36829575a1c}" symbol="ETW_PROVIDER_NVCUDA_GUID">
+                <channels></channels>
+                <keywords></keywords>
+                <tasks></tasks>
+                <maps></maps>
+                <templates></templates>
+                <events></events>
+            </provider>
+        </events>
+    </instrumentation>
+    <localization xmlns="http://schemas.microsoft.com/win/2004/08/events">
+        <resources culture="en-US">
+            <stringTable></stringTable>
+        </resources>
+    </localization>
+</instrumentationManifest>
+

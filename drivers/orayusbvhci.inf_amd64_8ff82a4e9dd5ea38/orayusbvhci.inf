@@ -1,0 +1,55 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider=%VENDOR%
+CatalogFile=OrayUSBVHCI.cat
+DriverVer = 03/08/2023,1.0.0.0
+
+[Manufacturer]
+%VENDOR%=Standard,NTamd64
+
+[Standard.NTamd64]
+%DeviceDesc%=OrayUSBVHCI_Device, root\OrayUSBVHCI
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[SourceDisksNames]
+1 = %DISK_NAME%,,,""
+
+[SourceDisksFiles]
+OrayUSBVHCI.sys  = 1,,
+
+[Drivers_Dir]
+OrayUSBVHCI.sys
+
+[OrayUSBVHCI_Device.NTamd64]
+CopyFiles=Drivers_Dir
+
+[OrayUSBVHCI_Device.NTamd64.HW]
+AddReg=OrayUSBVHCI_Device_AddReg
+
+[OrayUSBVHCI_Device_AddReg]                            
+HKR,,DeviceCharacteristics,0x10001,0x0100         ; Use same security checks on relative opens
+
+;-------------- Service installation
+[OrayUSBVHCI_Device.NTamd64.Services]
+AddService = OrayUSBVHCI,%SPSVCINST_ASSOCSERVICE%, OrayUSBVHCI_Service_Inst
+
+; -------------- vhci driver install sections
+[OrayUSBVHCI_Service_Inst]
+DisplayName    = %ServiceDesc%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START 
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %12%\OrayUSBVHCI.sys
+LoadOrderGroup = Extended Base
+
+
+[Strings]
+SPSVCINST_ASSOCSERVICE= 0x00000002
+VENDOR         = "Shanghai Best Oray Information Technology Co., Ltd."
+DISK_NAME      = "OrayUSBVHCI Device Install Disk"
+DeviceDesc	   = "OrayUSBVHCI"
+ServiceDesc    = "OrayUSBVHCI Service"

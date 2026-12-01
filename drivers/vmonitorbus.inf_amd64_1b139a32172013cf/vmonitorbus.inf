@@ -1,0 +1,133 @@
+;
+; Copyright (c) 2014-2015 SW corporation all rights reserved
+;
+
+;======================================================
+; Version
+;======================================================
+
+[Version]
+Signature="$CHICAGO$"
+Class=SYSTEM
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%Vender%
+DriverVer = 05/04/2023,14.16.49.86
+CatalogFile.NTx86=VMonitorBus_x86.cat
+CatalogFile.NTamd64=VMonitorBus_amd64.cat
+CatalogFile.NTarm64=VMonitorBus_arm64.cat
+
+;======================================================
+; Strings
+;======================================================
+[Strings]
+Vender			="CVTE"
+Product			="Virtual Monitor"
+ProductDesc		="Virtual Monitor Stub"
+SourceDisksNames="Disks"
+HWID			= Root\VMonitorBus
+
+;======================================================
+; Manufacturer
+;======================================================
+[Manufacturer]
+%Vender%=Model,NTx86,NTamd64,NTarm64
+
+;======================================================
+; Model 
+;======================================================
+
+[Model.NTx86]
+%ProductDesc%=DDInstall,%HWID%
+
+[Model.NTamd64]
+%ProductDesc%=DDInstall,%HWID%
+
+[Model.NTarm64]
+%ProductDesc%=DDInstall,%HWID%
+
+;======================================================
+; DDInstall
+;======================================================
+[DDInstall.NTx86]
+CopyFiles=CopyFiles_Driver_x86
+AddReg=MyAddReg
+
+[CopyFiles_Driver_x86]
+VMonitorBus_x86.sys
+
+[DDInstall.NTamd64]
+CopyFiles=CopyFiles_Driver_amd64
+AddReg=MyAddReg
+
+[CopyFiles_Driver_amd64]
+VMonitorBus_amd64.sys
+
+[DDInstall.NTarm64]
+CopyFiles=CopyFiles_Driver_arm64
+AddReg=MyAddReg
+
+[CopyFiles_Driver_arm64]
+VMonitorBus_arm64.sys
+
+[MyAddReg]
+HKR,,DeviceCharacteristics,0x10001,0x0100      ; Use same security checks on relative opens
+
+;========================================================
+;	Service
+;========================================================
+[DDInstall.NTx86.Services]
+AddService=%Product%,0x00000002,Service_Install_x86
+
+[Service_Install_x86]
+DisplayName=%ProductDesc%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\VMonitorBus_x86.sys
+LoadOrderGroup = Extended Base
+
+
+[DDInstall.NTamd64.Services]
+AddService=%Product%,0x00000002,Service_Install_amd64
+
+[Service_Install_amd64]
+DisplayName=%ProductDesc%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\VMonitorBus_amd64.sys
+LoadOrderGroup = Extended Base
+
+
+[DDInstall.NTarm64.Services]
+AddService=%Product%,0x00000002,Service_Install_arm64
+
+[Service_Install_arm64]
+DisplayName=%ProductDesc%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\VMonitorBus_arm64.sys
+LoadOrderGroup = Extended Base
+
+;================================================================
+;	Disk
+;================================================================
+
+; sourcefiles and destinationdirs
+[SourceDisksNames]
+1=%SourceDisksNames%
+
+[SourceDisksFiles.x86]
+VMonitorBus_x86.sys=1
+
+[SourceDisksFiles.amd64]
+VMonitorBus_amd64.sys=1
+
+[SourceDisksFiles.arm64]
+VMonitorBus_arm64.sys=1
+
+[DestinationDirs]
+CopyFiles_Driver_x86=12
+CopyFiles_Driver_amd64=12
+CopyFiles_Driver_arm64=12
